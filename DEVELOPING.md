@@ -150,12 +150,13 @@ Once you’ve followed the steps above, you’re ready to run the application.
     - In Visual Studio this can be done by installing the NPM Task Runner Extension and using Task Runner Explorer
     - Alternatively just use the command line
 - Build the client-side scripts
-    - In Visual Studio this can be done by installing the NPM Task Runner Extension and using Task Runner Explorer to run the `watch` task
-    - Alternatively just use the command line `npm run watch`
+	- In Visual Studio this can be done by installing the NPM Task Runner Extension and using Task Runner Explorer to run the `watch` task
+	- Alternatively just use the command line `npm run watch`
 	- From now on, when opening the project in Visual Studio, `watch` will automatically run
+	- Webpack uses `esbuild-loader` to transpile TypeScript and runs the TypeScript compiler separately to type-check the scripts on each build, including watch rebuilds.
 - Run the Entity Framework migrations
-    - Using Visual Studio
-        - `Update-Database -Project "CSIDE.Data" -StartupProject "CSIDE.Web"`
+	- Using Visual Studio
+		- `Update-Database -Project "CSIDE.Data" -StartupProject "CSIDE.Web"`
     - Using .Net CLI
         - `dotnet ef database update --project "CSIDE.Data" --startup-project "CSIDE.Web"`
 - Build and Run!

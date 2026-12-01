@@ -4,12 +4,16 @@
     "noEmitOnError": true,
     "removeComments": true,
     "sourceMap": true,
-    "target": "ES2021",
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "noUnusedLocals": true,
     "skipLibCheck": true,
-    "strict": true
+    "strict": true,
+    "isolatedModules": true
   },
+  "include": ["Scripts/**/*"],
   "exclude": [
     "node_modules",
     "wwwroot"

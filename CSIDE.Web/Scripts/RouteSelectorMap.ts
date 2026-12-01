@@ -91,7 +91,7 @@ function initEditing(component: any) {
     await component.invokeMethodAsync('AddOrRemoveRoute', (e.feature.getGeometry() as Point).getCoordinates());
     
   });
-  map.getViewport().style.cursor = 'crosshair';
+  map.getViewport()!.style.cursor = 'crosshair';
       
 }
 
