@@ -165,7 +165,7 @@ function initEditing(geomType: string, component: any) {
         const geoJson = new GeoJSON().writeFeatures([e.feature]);
         component.invokeMethodAsync('OnDrawEnd', geoJson);
       });
-      map.getViewport().style.cursor = 'crosshair';
+      map.getViewport()!.style.cursor = 'crosshair';
 
       break;
 
@@ -206,7 +206,7 @@ function initEditing(geomType: string, component: any) {
         const geoJson = new GeoJSON().writeFeature(e.feature);
         component.invokeMethodAsync('OnDrawEnd', geoJson);
       });
-      map.getViewport().style.cursor = 'crosshair';
+      map.getViewport()!.style.cursor = 'crosshair';
 
       break;
   }
@@ -301,7 +301,7 @@ function setupPointerCursor(layer: VectorLayer<any>) {
     const hit = map.hasFeatureAtPixel(pixel, { 
       layerFilter: (lyr) => lyr === layer 
     });
-    map.getViewport().style.cursor = hit ? 'pointer' : '';
+    map.getViewport()!.style.cursor = hit ? 'pointer' : '';
   });
 }
 
