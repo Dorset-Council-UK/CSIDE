@@ -306,40 +306,58 @@ public class MaintenanceJobsService(IDbContextFactory<ApplicationDbContext> cont
     public async Task<IReadOnlyCollection<RecentJobViewModel>> GetRecentIncompleteJobsForTeam(List<int> teamId, int maxResults = 5, CancellationToken ct = default)
     {
         await using var context = await contextFactory.CreateDbContextAsync(ct);
-        return await context.MaintenanceJobs
+        var jobs = await context.MaintenanceJobs
             .AsNoTracking()
             .IgnoreAutoIncludes()
             .Where(j => j.MaintenanceTeamId != null && teamId.Contains(j.MaintenanceTeamId.Value))
             .Where(job => job.JobStatus != null && !job.JobStatus.IsComplete)
             .OrderByDescending(j => j.LogDate)
             .Take(maxResults)
-            .Select(j => new RecentJobViewModel
+            .Select(j => new
             {
-                Id = j.Id,
-                LogDate = j.LogDate!.Value.ToDateTimeUtc(),
-                ProblemDescription = j.ProblemDescription
+                j.Id,
+                j.LogDate,
+                j.ProblemDescription
             })
             .ToListAsync(ct)
             .ConfigureAwait(false);
+
+        return jobs
+            .Select(j => new RecentJobViewModel
+            {
+                Id = j.Id,
+                LogDate = j.LogDate?.ToDateTimeUtc(),
+                ProblemDescription = j.ProblemDescription
+            })
+            .ToList();
     }
 
     public async Task<IReadOnlyCollection<RecentJobViewModel>> GetRecentIncompleteJobsForAllTeams(int maxResults = 5, CancellationToken ct = default)
     {
         await using var context = await contextFactory.CreateDbContextAsync(ct);
-        return await context.MaintenanceJobs
+        var jobs = await context.MaintenanceJobs
             .AsNoTracking()
             .IgnoreAutoIncludes()
             .Where(job => job.JobStatus != null && !job.JobStatus.IsComplete)
             .OrderByDescending(j => j.LogDate)
             .Take(maxResults)
-            .Select(j => new RecentJobViewModel
+            .Select(j => new
             {
-                Id = j.Id,
-                LogDate = j.LogDate!.Value.ToDateTimeUtc(),
-                ProblemDescription = j.ProblemDescription
+                j.Id,
+                j.LogDate,
+                j.ProblemDescription
             })
             .ToListAsync(ct)
             .ConfigureAwait(false);
+
+        return jobs
+            .Select(j => new RecentJobViewModel
+            {
+                Id = j.Id,
+                LogDate = j.LogDate?.ToDateTimeUtc(),
+                ProblemDescription = j.ProblemDescription
+            })
+            .ToList();
     }
 
     public async Task<Job> CreateMaintenanceJob(Job job, IList<int> selectedProblemTypes, CancellationToken ct = default)
