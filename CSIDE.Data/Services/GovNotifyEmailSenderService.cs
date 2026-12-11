@@ -60,7 +60,9 @@ public class GovNotifyEmailSender(ILogger<GovNotifyEmailSender> logger,
             {
                 //get the users name and email
                 usersById.TryGetValue(teamLead.UserId, out var user);
-                if (user is null || user.OtherMails is null || user.OtherMails.Count == 0)
+                //get the users primary email, initially from user.Mail or from user.OtherMails[0]
+                var userPrimaryMail = user?.Mail ?? user?.OtherMails?.FirstOrDefault();
+                if (user is null || userPrimaryMail is null)
                 {
                     logger.LogWarning("Could not find user {userId} or could not find an email for them when attempting to send a bridge survey email", teamLead.UserId);
                     continue;
@@ -74,7 +76,8 @@ public class GovNotifyEmailSender(ILogger<GovNotifyEmailSender> logger,
                 };
 
                 // Send the email
-                await SendEmail(user.OtherMails[0], _templates.NewBridgeSurvey, personalisation).ConfigureAwait(false);
+
+                await SendEmail(userPrimaryMail, _templates.NewBridgeSurvey, personalisation).ConfigureAwait(false);
             }
         } catch (Exception ex)
         {
