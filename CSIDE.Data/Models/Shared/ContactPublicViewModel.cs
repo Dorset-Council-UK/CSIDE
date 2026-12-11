@@ -1,4 +1,4 @@
-﻿using Microsoft.Graph.Beta.Models;
+﻿using Microsoft.Graph.Models;
 
 namespace CSIDE.Data.Models.Shared
 {

@@ -4,6 +4,7 @@ using CSIDE.Shared.Options;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Microsoft.Graph.Models;
 using Notify.Client;
 
 namespace CSIDE.Data.Services;
