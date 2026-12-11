@@ -62,7 +62,9 @@ public class GovNotifyEmailSender(ILogger<GovNotifyEmailSender> logger,
                 //get the users name and email
                 usersById.TryGetValue(teamLead.UserId, out var user);
                 //get the users primary email, initially from user.Mail or from user.OtherMails[0]
-                var userPrimaryMail = user?.Mail ?? user?.OtherMails?.FirstOrDefault();
+                var userPrimaryMail = string.IsNullOrWhiteSpace(user?.Mail)
+                     ? user?.OtherMails?.FirstOrDefault(mail => !string.IsNullOrWhiteSpace(mail))
+                     : user?.Mail;
                 if (user is null || userPrimaryMail is null)
                 {
                     logger.LogWarning("Could not find user {userId} or could not find an email for them when attempting to send a bridge survey email", teamLead.UserId);
