@@ -1,5 +1,4 @@
 ﻿@page "/management/users"
-@using CSIDE.Web.Components.Pages.Account
 @attribute [Authorize(Policy = "ManagementStepUp")]
 
 <PageTitle>@localizer["User Management Title"]</PageTitle>
@@ -22,7 +21,7 @@
     <h2>@localizer["Active Users Title"]</h2>
     <p>@localizer["Active Users Text", csideOptions.Value.AppName]</p>
 
-    <Grid TItem="Microsoft.Graph.Beta.Models.User"
+    <Grid TItem="Microsoft.Graph.Models.User"
     Class="table table-hover table-bordered table-striped mt-2"
     DataProvider="ActiveUserDataProvider"
     AllowFiltering="true"
@@ -37,19 +36,19 @@
 
         <GridColumns>
 
-            <GridColumn TItem="Microsoft.Graph.Beta.Models.User" HeaderText="@localizer["User ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id">
+            <GridColumn TItem="Microsoft.Graph.Models.User" HeaderText="@localizer["User ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id">
                 @context.Id
             </GridColumn>
-            <GridColumn TItem="Microsoft.Graph.Beta.Models.User" IsDefaultSortColumn="true" HeaderText="@localizer["Name Label"]" PropertyName="DisplayName" SortKeySelector="item => item.DisplayName">
+            <GridColumn TItem="Microsoft.Graph.Models.User" IsDefaultSortColumn="true" HeaderText="@localizer["Name Label"]" PropertyName="DisplayName" SortKeySelector="item => item.DisplayName">
                 @context.DisplayName
             </GridColumn>
-            <GridColumn TItem="Microsoft.Graph.Beta.Models.User" Sortable="false" Filterable="false" HeaderText="@localizer["Email Label"]" PropertyName="UserEmail">
+            <GridColumn TItem="Microsoft.Graph.Models.User" Sortable="false" Filterable="false" HeaderText="@localizer["Email Label"]" PropertyName="UserEmail">
                 @(!string.IsNullOrEmpty(context.Mail) ?  context.Mail : (context.OtherMails is not null ? string.Join(',', context.OtherMails) : "") )
             </GridColumn>
 
         </GridColumns>
         <GridTemplates>
-            <GridEmptyDataTemplate TItem="Microsoft.Graph.Beta.Models.User">
+            <GridEmptyDataTemplate TItem="Microsoft.Graph.Models.User">
                 <div class="text-center text-muted">
                     <span class="bi bi-inbox fs-2"></span>
                     <div>
@@ -63,7 +62,7 @@
     <h2>@localizer["Available Users Title"]</h2>
     <p>@localizer["Available Users Text", csideOptions.Value.AppName]</p>
 
-    <Grid TItem="Microsoft.Graph.Beta.Models.User"
+    <Grid TItem="Microsoft.Graph.Models.User"
             Class="table table-hover table-bordered table-striped mt-2"
             DataProvider="AvailableUserDataProvider"
             AllowFiltering="true"
@@ -78,19 +77,19 @@
 
         <GridColumns>
 
-            <GridColumn TItem="Microsoft.Graph.Beta.Models.User" HeaderText="@localizer["User ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id">
+            <GridColumn TItem="Microsoft.Graph.Models.User" HeaderText="@localizer["User ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id">
                 @context.Id
             </GridColumn>
-            <GridColumn TItem="Microsoft.Graph.Beta.Models.User" IsDefaultSortColumn="true" HeaderText="@localizer["Name Label"]" PropertyName="DisplayName" SortKeySelector="item => item.DisplayName">
+            <GridColumn TItem="Microsoft.Graph.Models.User" IsDefaultSortColumn="true" HeaderText="@localizer["Name Label"]" PropertyName="DisplayName" SortKeySelector="item => item.DisplayName">
                 @context.DisplayName
             </GridColumn>
-            <GridColumn TItem="Microsoft.Graph.Beta.Models.User" Sortable="false" Filterable="false" HeaderText="@localizer["Email Label"]" PropertyName="UserEmail">
+            <GridColumn TItem="Microsoft.Graph.Models.User" Sortable="false" Filterable="false" HeaderText="@localizer["Email Label"]" PropertyName="UserEmail">
                 @(!string.IsNullOrEmpty(context.Mail) ? context.Mail : (context.OtherMails is not null ? string.Join(',', context.OtherMails) : ""))
             </GridColumn>
 
         </GridColumns>
         <GridTemplates>
-            <GridEmptyDataTemplate TItem="Microsoft.Graph.Beta.Models.User">
+            <GridEmptyDataTemplate TItem="Microsoft.Graph.Models.User">
                 <div class="text-center text-muted">
                     <span class="bi bi-inbox fs-2"></span>
                     <div>

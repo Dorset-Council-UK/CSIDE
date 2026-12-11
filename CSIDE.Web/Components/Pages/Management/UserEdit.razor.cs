@@ -2,7 +2,7 @@ using BlazorBootstrap;
 using CSIDE.Data.Models.Authorization;
 using CSIDE.Data.Services;
 using Microsoft.AspNetCore.Components;
-using Microsoft.Graph.Beta.Models;
+using Microsoft.Graph.Models;
 
 namespace CSIDE.Web.Components.Pages.Management
 {

@@ -4,6 +4,7 @@ using CSIDE.Shared.Options;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Microsoft.Graph.Models;
 using Notify.Client;
 
 namespace CSIDE.Data.Services;
@@ -60,9 +61,18 @@ public class GovNotifyEmailSender(ILogger<GovNotifyEmailSender> logger,
             {
                 //get the users name and email
                 usersById.TryGetValue(teamLead.UserId, out var user);
-                if (user is null || user.OtherMails is null || user.OtherMails.Count == 0)
+                if (user is null)
                 {
-                    logger.LogWarning("Could not find user {userId} or could not find an email for them when attempting to send a bridge survey email", teamLead.UserId);
+                    logger.LogWarning("Could not find user {userId} when attempting to send a bridge survey email", teamLead.UserId);
+                    continue;
+                }
+                //get the users primary email, initially from user.Mail or from user.OtherMails[0]
+                var userPrimaryMail = string.IsNullOrWhiteSpace(user.Mail)
+                     ? user.OtherMails?.FirstOrDefault(mail => !string.IsNullOrWhiteSpace(mail))
+                     : user.Mail;
+                if (string.IsNullOrWhiteSpace(userPrimaryMail))
+                {
+                    logger.LogWarning("Could not find an email for user {userId} when attempting to send a bridge survey email", teamLead.UserId);
                     continue;
                 }
                 var personalisation = new Dictionary<string, dynamic>(StringComparer.CurrentCulture)
@@ -74,7 +84,8 @@ public class GovNotifyEmailSender(ILogger<GovNotifyEmailSender> logger,
                 };
 
                 // Send the email
-                await SendEmail(user.OtherMails[0], _templates.NewBridgeSurvey, personalisation).ConfigureAwait(false);
+
+                await SendEmail(userPrimaryMail, _templates.NewBridgeSurvey, personalisation).ConfigureAwait(false);
             }
         } catch (Exception ex)
         {
