@@ -61,13 +61,18 @@ public class GovNotifyEmailSender(ILogger<GovNotifyEmailSender> logger,
             {
                 //get the users name and email
                 usersById.TryGetValue(teamLead.UserId, out var user);
-                //get the users primary email, initially from user.Mail or from user.OtherMails[0]
-                var userPrimaryMail = string.IsNullOrWhiteSpace(user?.Mail)
-                     ? user?.OtherMails?.FirstOrDefault(mail => !string.IsNullOrWhiteSpace(mail))
-                     : user?.Mail;
-                if (user is null || userPrimaryMail is null)
+                if (user is null)
                 {
-                    logger.LogWarning("Could not find user {userId} or could not find an email for them when attempting to send a bridge survey email", teamLead.UserId);
+                    logger.LogWarning("Could not find user {userId} when attempting to send a bridge survey email", teamLead.UserId);
+                    continue;
+                }
+                //get the users primary email, initially from user.Mail or from user.OtherMails[0]
+                var userPrimaryMail = string.IsNullOrWhiteSpace(user.Mail)
+                     ? user.OtherMails?.FirstOrDefault(mail => !string.IsNullOrWhiteSpace(mail))
+                     : user.Mail;
+                if (string.IsNullOrWhiteSpace(userPrimaryMail))
+                {
+                    logger.LogWarning("Could not find an email for user {userId} when attempting to send a bridge survey email", teamLead.UserId);
                     continue;
                 }
                 var personalisation = new Dictionary<string, dynamic>(StringComparer.CurrentCulture)
