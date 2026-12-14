@@ -1,5 +1,4 @@
 ﻿@page "/Management/Users/Edit/{Id}"
-@using CSIDE.Web.Components.Pages.Account
 @attribute [Authorize(Policy = "ManagementStepUp")]
 
 <PageTitle>@localizer["User Edit Title", User?.DisplayName ?? ""]</PageTitle>

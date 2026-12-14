@@ -3,7 +3,7 @@ using CSIDE.Shared.Options;
 using CSIDE.Data.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Options;
-using Microsoft.Graph.Beta.Models;
+using Microsoft.Graph.Models;
 
 namespace CSIDE.Web.Components.Pages.Management
 {

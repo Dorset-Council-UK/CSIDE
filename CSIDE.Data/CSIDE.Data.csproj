@@ -13,10 +13,10 @@
     <PackageReference Include="Azure.Storage.Blobs" Version="12.30.2" />
     <PackageReference Include="FluentValidation" Version="12.2.0" />
     <PackageReference Include="GovukNotify" Version="8.2.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Localization" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Graph.Beta" Version="5.126.0-preview" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Localization" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Graph" Version="6.12.0" />
     <PackageReference Include="NetTopologySuite" Version="2.6.0" />
     <PackageReference Include="NetTopologySuite.Features" Version="2.2.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />

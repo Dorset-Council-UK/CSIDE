@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Microsoft.Graph.Beta;
+using Microsoft.Graph;
 
 namespace CSIDE.Data.Services
 {
@@ -15,14 +15,14 @@ namespace CSIDE.Data.Services
                              IOptions<CSIDEOptions> csideOptions,
                              ILogger<UserService> logger) : IUserService
     {
-        public async Task<List<Microsoft.Graph.Beta.Models.User>> GetUsers()
+        public async Task<List<Microsoft.Graph.Models.User>> GetUsers()
         {
             string cachekey = "AllGraphUsers";
-            if (memoryCache.TryGetValue(cachekey, out List<Microsoft.Graph.Beta.Models.User>? cachedUsers) && cachedUsers is not null)
+            if (memoryCache.TryGetValue(cachekey, out List<Microsoft.Graph.Models.User>? cachedUsers) && cachedUsers is not null)
             {
                 return cachedUsers;
             }
-            List<Microsoft.Graph.Beta.Models.User> allUsers = [];
+            List<Microsoft.Graph.Models.User> allUsers = [];
             var graphClient = GetGraphClient();
             if (graphClient != null)
             {
@@ -56,7 +56,7 @@ namespace CSIDE.Data.Services
             return allUsers;
         }
 
-        public async Task<Microsoft.Graph.Beta.Models.User?> GetUser(string id)
+        public async Task<Microsoft.Graph.Models.User?> GetUser(string id)
         {
             var graphClient = GetGraphClient();
             if (graphClient is not null)
@@ -67,7 +67,7 @@ namespace CSIDE.Data.Services
             return null;
         }
 
-        public async Task<IList<Microsoft.Graph.Beta.Models.User>> GetUsers(string[] userIds)
+        public async Task<IList<Microsoft.Graph.Models.User>> GetUsers(string[] userIds)
         {
             var graphClient = GetGraphClient();
             if (graphClient is null || userIds == null || userIds.Length == 0)
@@ -84,13 +84,13 @@ namespace CSIDE.Data.Services
             }
 
             var response = await graphClient.Batch.PostAsync(batchRequestContent);
-            var users = new List<Microsoft.Graph.Beta.Models.User>();
+            var users = new List<Microsoft.Graph.Models.User>();
 
             foreach (var request in requestIds)
             {
                 try
                 {
-                    var user = await response.GetResponseByIdAsync<Microsoft.Graph.Beta.Models.User>(request.Key);
+                    var user = await response.GetResponseByIdAsync<Microsoft.Graph.Models.User>(request.Key);
                     users.Add(user);
                 }
                 catch (Exception ex)
@@ -147,7 +147,7 @@ namespace CSIDE.Data.Services
             return await context.ApplicationUserRoles.Where(r => r.UserId == userId).AsNoTracking().ToListAsync();
         }
 
-        public async Task<IList<Microsoft.Graph.Beta.Models.User>> GetUsersInRole(string roleName)
+        public async Task<IList<Microsoft.Graph.Models.User>> GetUsersInRole(string roleName)
         {
             await using var context = await contextFactory.CreateDbContextAsync();
             var usersInRole = await context.ApplicationUserRoles

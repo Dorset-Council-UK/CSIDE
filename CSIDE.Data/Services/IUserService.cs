@@ -1,6 +1,6 @@
 ﻿using CSIDE.Data.Models.Authorization;
 using CSIDE.Data.Models.Maintenance;
-using Microsoft.Graph.Beta.Models;
+using Microsoft.Graph.Models;
 
 namespace CSIDE.Data.Services
 {
