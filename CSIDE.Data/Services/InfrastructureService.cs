@@ -226,30 +226,38 @@ public class InfrastructureService(IDbContextFactory<ApplicationDbContext> conte
             .ConfigureAwait(false);
     }
 
-    public async Task<ICollection<BridgeSurvey>> GetAllBridgeSurveys(CancellationToken ct = default)
+    public async Task<IReadOnlyCollection<BridgeSurveyListViewModel>> GetAllBridgeSurveys(CancellationToken ct = default)
     {
         await using var context = await contextFactory.CreateDbContextAsync(ct);
-        return await context.BridgeSurveys
-            .IgnoreAutoIncludes()
-            .Include(s => s.Infrastructure)
-            .ThenInclude(i => i!.Parish)
-            .Include(s => s.Infrastructure)
-            .ThenInclude(i => i!.MaintenanceTeam)
+        return await ProjectToBridgeSurveyListViewModel(context.BridgeSurveys)
             .ToArrayAsync(ct)
             .ConfigureAwait(false);
     }
 
-    public async Task<ICollection<BridgeSurvey>> GetBridgeSurveysForUser(string userId, CancellationToken ct = default)
+    public async Task<IReadOnlyCollection<BridgeSurveyListViewModel>> GetBridgeSurveysForUser(string userId, CancellationToken ct = default)
     {
         await using var context = await contextFactory.CreateDbContextAsync(ct);
-        return await context.BridgeSurveys
-            .Where(s => s.SurveyorId == userId)
-            .IgnoreAutoIncludes()
-            .Include(s => s.Infrastructure)
-            .ThenInclude(i => i!.Parish)
+        return await ProjectToBridgeSurveyListViewModel(context.BridgeSurveys.Where(s => s.SurveyorId == userId))
             .ToArrayAsync(ct)
             .ConfigureAwait(false);
     }
+
+    private static IQueryable<BridgeSurveyListViewModel> ProjectToBridgeSurveyListViewModel(IQueryable<BridgeSurvey> query) =>
+        query
+            .AsNoTracking()
+            .IgnoreAutoIncludes()
+            .Select(s => new BridgeSurveyListViewModel
+            {
+                Id = s.Id,
+                InfrastructureItemId = s.InfrastructureItemId,
+                ParishName = s.Infrastructure != null && s.Infrastructure.Parish != null ? s.Infrastructure.Parish.Name : null,
+                MaintenanceTeamId = s.Infrastructure != null ? s.Infrastructure.MaintenanceTeamId : null,
+                MaintenanceTeamName = s.Infrastructure != null && s.Infrastructure.MaintenanceTeam != null ? s.Infrastructure.MaintenanceTeam.Name : null,
+                SurveyorName = s.SurveyorName,
+                StartDate = s.StartDate,
+                EndDate = s.EndDate,
+                Status = s.Status,
+            });
 
     public async Task<ICollection<BridgeSurvey>> GetValidatedBridgeSurveysByInfrastructureItemId(int infrastructureItemId, CancellationToken ct = default)
     {

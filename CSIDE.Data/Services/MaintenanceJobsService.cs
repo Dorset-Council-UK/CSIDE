@@ -302,6 +302,18 @@ public class MaintenanceJobsService(IDbContextFactory<ApplicationDbContext> cont
             .ConfigureAwait(false);
     }
 
+    public async Task<IReadOnlyCollection<int>> GetMaintenanceTeamIdsForUser(string userId, CancellationToken ct = default)
+    {
+        await using var context = await contextFactory.CreateDbContextAsync(ct);
+        return await context.MaintenanceTeamUsers
+            .AsNoTracking()
+            .Where(tu => tu.UserId == userId)
+            .Select(tu => tu.TeamId)
+            .Distinct()
+            .ToListAsync(ct)
+            .ConfigureAwait(false);
+    }
+
     public async Task<IReadOnlyCollection<RecentJobViewModel>> GetRecentIncompleteJobsForTeam(List<int> teamId, int maxResults = 5, CancellationToken ct = default)
     {
         await using var context = await contextFactory.CreateDbContextAsync(ct);

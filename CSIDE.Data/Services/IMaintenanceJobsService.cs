@@ -67,6 +67,11 @@ public interface IMaintenanceJobsService
     Task<IReadOnlyCollection<Team?>> GetMaintenanceTeamForUser(string userId, CancellationToken ct = default);
 
     /// <summary>
+    /// Gets the IDs of the maintenance teams for a specific user.
+    /// </summary>
+    Task<IReadOnlyCollection<int>> GetMaintenanceTeamIdsForUser(string userId, CancellationToken ct = default);
+
+    /// <summary>
     /// Gets the most recent {maxResults} incomplete jobs for a specific team.
     /// </summary>
     Task<IReadOnlyCollection<RecentJobViewModel>> GetRecentIncompleteJobsForTeam(List<int> teamId, int maxResults = 5, CancellationToken ct = default);

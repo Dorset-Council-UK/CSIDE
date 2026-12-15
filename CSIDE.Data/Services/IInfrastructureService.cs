@@ -37,8 +37,8 @@ namespace CSIDE.Data.Services
             CancellationToken ct = default);
         Task<ICollection<InfrastructureItem>> GetInfrastructureItemsByRouteId(string routeId, CancellationToken ct = default);
         Task<BridgeSurvey?> GetBridgeSurveyById(int SurveyId, CancellationToken ct = default);
-        Task<ICollection<BridgeSurvey>> GetAllBridgeSurveys(CancellationToken ct = default);
-        Task<ICollection<BridgeSurvey>> GetBridgeSurveysForUser(string userId, CancellationToken ct = default);
+        Task<IReadOnlyCollection<BridgeSurveyListViewModel>> GetAllBridgeSurveys(CancellationToken ct = default);
+        Task<IReadOnlyCollection<BridgeSurveyListViewModel>> GetBridgeSurveysForUser(string userId, CancellationToken ct = default);
         Task<IReadOnlyCollection<InfrastructureItem>> GetNearbyInfrastructure(Geometry geometry, int distance, CancellationToken ct = default);
         Task<ICollection<BridgeWithDistance>> GetNearbyBridges(PointGeometryResult transformedPoint, int distance, CancellationToken ct = default);
         Task<ICollection<InfrastructureType>> GetInfrastructureTypeOptions(CancellationToken ct = default);
