@@ -37,8 +37,22 @@ namespace CSIDE.Data.Services
             CancellationToken ct = default);
         Task<ICollection<InfrastructureItem>> GetInfrastructureItemsByRouteId(string routeId, CancellationToken ct = default);
         Task<BridgeSurvey?> GetBridgeSurveyById(int SurveyId, CancellationToken ct = default);
-        Task<IReadOnlyCollection<BridgeSurveyListViewModel>> GetAllBridgeSurveys(CancellationToken ct = default);
-        Task<IReadOnlyCollection<BridgeSurveyListViewModel>> GetBridgeSurveysForUser(string userId, CancellationToken ct = default);
+
+        /// <summary>
+        /// Gets one page of survey summaries and the total matching count. A null surveyor ID
+        /// leaves ownership unrestricted; callers must authorize that scope before querying.
+        /// An empty maintenance team list leaves the results unfiltered by team.
+        /// </summary>
+        Task<PagedResult<BridgeSurveyListViewModel>> GetBridgeSurveysPage(
+            SurveyStatus[] statuses,
+            string? surveyorId,
+            int[] maintenanceTeamIds,
+            string? orderBy,
+            ListSortDirection orderDirection,
+            int pageNumber,
+            int pageSize,
+            CancellationToken ct = default);
+
         Task<IReadOnlyCollection<InfrastructureItem>> GetNearbyInfrastructure(Geometry geometry, int distance, CancellationToken ct = default);
         Task<ICollection<BridgeWithDistance>> GetNearbyBridges(PointGeometryResult transformedPoint, int distance, CancellationToken ct = default);
         Task<ICollection<InfrastructureType>> GetInfrastructureTypeOptions(CancellationToken ct = default);

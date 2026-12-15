@@ -53,19 +53,19 @@
                           Responsive="true">
 
                         <GridColumns>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id" SortString="Id">
                                 <a href="surveys/bridge/@context.Id/details" @onclick:stopPropagation>@(IDPrefixOptions.Value.Infrastructure)@(context.InfrastructureItemId)/@(context.Id)</a>
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Parish Label"]" PropertyName="ParishName" SortKeySelector="item => item.ParishName ?? string.Empty">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Parish Label"]" PropertyName="ParishName" SortKeySelector="item => item.ParishName ?? string.Empty" SortString="ParishName">
                                 @context.ParishName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Maintenance Team Label"]" PropertyName="MaintenanceTeamName" SortKeySelector="item => item.MaintenanceTeamName ?? string.Empty">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Maintenance Team Label"]" PropertyName="MaintenanceTeamName" SortKeySelector="item => item.MaintenanceTeamName ?? string.Empty" SortString="MaintenanceTeamName">
                                 @context.MaintenanceTeamName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Surveyor Name Label"]" PropertyName="SurveyorName" SortKeySelector="item => item.SurveyorName">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Surveyor Name Label"]" PropertyName="SurveyorName" SortKeySelector="item => item.SurveyorName" SortString="SurveyorName">
                                 @context.SurveyorName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["End Date Label"]" PropertyName="EndDate" SortKeySelector="item => item.EndDate">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["End Date Label"]" PropertyName="EndDate" SortKeySelector="item => item.EndDate" SortString="EndDate">
                                 @(context.EndDate.HasValue ? context.EndDate.Value.InZone(DateTimeZoneProviders.Tzdb.GetSystemDefault()).LocalDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.CurrentCulture) : localizer["Unknown Label"])
                             </GridColumn>
 
@@ -98,19 +98,19 @@
                           Responsive="true">
 
                         <GridColumns>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id" SortString="Id">
                                 <a href="surveys/bridge/@context.Id/details" @onclick:stopPropagation>@(IDPrefixOptions.Value.Infrastructure)@(context.InfrastructureItemId)/@(context.Id)</a>
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Parish Label"]" PropertyName="ParishName" SortKeySelector="item => item.ParishName ?? string.Empty">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Parish Label"]" PropertyName="ParishName" SortKeySelector="item => item.ParishName ?? string.Empty" SortString="ParishName">
                                 @context.ParishName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Maintenance Team Label"]" PropertyName="MaintenanceTeamName" SortKeySelector="item => item.MaintenanceTeamName ?? string.Empty">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Maintenance Team Label"]" PropertyName="MaintenanceTeamName" SortKeySelector="item => item.MaintenanceTeamName ?? string.Empty" SortString="MaintenanceTeamName">
                                 @context.MaintenanceTeamName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Surveyor Name Label"]" PropertyName="SurveyorName" SortKeySelector="item => item.SurveyorName">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Surveyor Name Label"]" PropertyName="SurveyorName" SortKeySelector="item => item.SurveyorName" SortString="SurveyorName">
                                 @context.SurveyorName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Start Date Label"]" PropertyName="StartDate" SortKeySelector="item => item.StartDate">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Start Date Label"]" PropertyName="StartDate" SortKeySelector="item => item.StartDate" SortString="StartDate">
                                 @(context.StartDate.InZone(DateTimeZoneProviders.Tzdb.GetSystemDefault()).LocalDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.CurrentCulture))
                             </GridColumn>
                         </GridColumns>
@@ -142,22 +142,22 @@
                           Responsive="true">
 
                         <GridColumns>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id" SortString="Id">
                                 <a href="surveys/bridge/@context.Id/details" @onclick:stopPropagation>@(IDPrefixOptions.Value.Infrastructure)@(context.InfrastructureItemId)/@(context.Id)</a>
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Parish Label"]" PropertyName="ParishName" SortKeySelector="item => item.ParishName ?? string.Empty">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Parish Label"]" PropertyName="ParishName" SortKeySelector="item => item.ParishName ?? string.Empty" SortString="ParishName">
                                 @context.ParishName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Maintenance Team Label"]" PropertyName="MaintenanceTeamName" SortKeySelector="item => item.MaintenanceTeamName ?? string.Empty">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Maintenance Team Label"]" PropertyName="MaintenanceTeamName" SortKeySelector="item => item.MaintenanceTeamName ?? string.Empty" SortString="MaintenanceTeamName">
                                 @context.MaintenanceTeamName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Surveyor Name Label"]" PropertyName="SurveyorName" SortKeySelector="item => item.SurveyorName">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Surveyor Name Label"]" PropertyName="SurveyorName" SortKeySelector="item => item.SurveyorName" SortString="SurveyorName">
                                 @context.SurveyorName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["End Date Label"]" PropertyName="EndDate" SortKeySelector="item => item.EndDate" IsDefaultSortColumn="true" SortDirection="SortDirection.Descending">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["End Date Label"]" PropertyName="EndDate" SortKeySelector="item => item.EndDate" SortString="EndDate" IsDefaultSortColumn="true" SortDirection="SortDirection.Descending">
                                 @(context.EndDate.HasValue ? context.EndDate.Value.InZone(DateTimeZoneProviders.Tzdb.GetSystemDefault()).LocalDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.CurrentCulture) : localizer["Unknown Label"])
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Status Label"]" PropertyName="Status" SortKeySelector="item => item.Status">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Status Label"]" PropertyName="Status" SortKeySelector="item => item.Status" SortString="Status">
                                 @context.Status.ToString()
                             </GridColumn>
                         </GridColumns>
@@ -194,16 +194,16 @@
                           Responsive="true">
 
                         <GridColumns>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id" SortString="Id">
                                 <a href="surveys/bridge/@context.Id/details" @onclick:stopPropagation>@(IDPrefixOptions.Value.Infrastructure)@(context.InfrastructureItemId)/@(context.Id)</a>
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Parish Label"]" PropertyName="ParishName" SortKeySelector="item => item.ParishName ?? string.Empty">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Parish Label"]" PropertyName="ParishName" SortKeySelector="item => item.ParishName ?? string.Empty" SortString="ParishName">
                                 @context.ParishName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Surveyor Name Label"]" PropertyName="SurveyorName" SortKeySelector="item => item.SurveyorName">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Surveyor Name Label"]" PropertyName="SurveyorName" SortKeySelector="item => item.SurveyorName" SortString="SurveyorName">
                                 @context.SurveyorName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Start Date Label"]" PropertyName="StartDate" SortKeySelector="item => item.StartDate">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Start Date Label"]" PropertyName="StartDate" SortKeySelector="item => item.StartDate" SortString="StartDate">
                                 @(context.StartDate.InZone(DateTimeZoneProviders.Tzdb.GetSystemDefault()).LocalDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.CurrentCulture))
                             </GridColumn>
                         </GridColumns>
@@ -235,19 +235,19 @@
                           Responsive="true">
 
                         <GridColumns>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey ID Label"]" PropertyName="Id" SortKeySelector="item => item.Id" SortString="Id">
                                 <a href="surveys/bridge/@context.Id/details" @onclick:stopPropagation>@(IDPrefixOptions.Value.Infrastructure)@(context.InfrastructureItemId)/@(context.Id)</a>
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Parish Label"]" PropertyName="ParishName" SortKeySelector="item => item.ParishName ?? string.Empty">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Parish Label"]" PropertyName="ParishName" SortKeySelector="item => item.ParishName ?? string.Empty" SortString="ParishName">
                                 @context.ParishName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Surveyor Name Label"]" PropertyName="SurveyorName" SortKeySelector="item => item.SurveyorName">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Surveyor Name Label"]" PropertyName="SurveyorName" SortKeySelector="item => item.SurveyorName" SortString="SurveyorName">
                                 @context.SurveyorName
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["End Date Label"]" PropertyName="EndDate" SortKeySelector="item => item.EndDate">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["End Date Label"]" PropertyName="EndDate" SortKeySelector="item => item.EndDate" SortString="EndDate">
                                 @(context.EndDate.HasValue ? context.EndDate.Value.InZone(DateTimeZoneProviders.Tzdb.GetSystemDefault()).LocalDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.CurrentCulture) : localizer["Unknown Label"])
                             </GridColumn>
-                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey Status Label"]" PropertyName="Status" SortKeySelector="item => item.Status">
+                            <GridColumn TItem="BridgeSurveyListViewModel" HeaderText="@localizer["Survey Status Label"]" PropertyName="Status" SortKeySelector="item => item.Status" SortString="Status">
                                 @context.Status.ToString()
                             </GridColumn>
                         </GridColumns>
