@@ -226,29 +226,81 @@ public class InfrastructureService(IDbContextFactory<ApplicationDbContext> conte
             .ConfigureAwait(false);
     }
 
-    public async Task<ICollection<BridgeSurvey>> GetAllBridgeSurveys(CancellationToken ct = default)
+    public async Task<PagedResult<BridgeSurveyListViewModel>> GetBridgeSurveysPage(
+        SurveyStatus[] statuses, string? surveyorId, int[] maintenanceTeamIds,
+        string? orderBy, ListSortDirection orderDirection, int pageNumber, int pageSize, CancellationToken ct = default)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(pageNumber);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(pageSize);
+
         await using var context = await contextFactory.CreateDbContextAsync(ct);
-        return await context.BridgeSurveys
+        var query = context.BridgeSurveys
+            .AsNoTracking()
             .IgnoreAutoIncludes()
-            .Include(s => s.Infrastructure)
-            .ThenInclude(i => i!.Parish)
-            .Include(s => s.Infrastructure)
-            .ThenInclude(i => i!.MaintenanceTeam)
+            .Where(s => statuses.Contains(s.Status));
+
+        if (surveyorId is not null)
+        {
+            query = query.Where(s => s.SurveyorId == surveyorId);
+        }
+
+        if (maintenanceTeamIds.Length > 0)
+        {
+            query = query.Where(s => s.Infrastructure != null && s.Infrastructure.MaintenanceTeamId.HasValue
+                && maintenanceTeamIds.Contains(s.Infrastructure.MaintenanceTeamId.Value));
+        }
+
+        var totalCount = await query.CountAsync(ct).ConfigureAwait(false);
+        var lastPage = totalCount == 0 ? 1 : (totalCount - 1) / pageSize + 1;
+        pageNumber = Math.Min(pageNumber, lastPage);
+        var results = totalCount == 0 ? [] : await ApplyBridgeSurveyOrdering(
+                query.Select(s => new BridgeSurveyListViewModel
+                {
+                    Id = s.Id,
+                    InfrastructureItemId = s.InfrastructureItemId,
+                    ParishName = s.Infrastructure != null && s.Infrastructure.Parish != null ? s.Infrastructure.Parish.Name : null,
+                    MaintenanceTeamName = s.Infrastructure != null && s.Infrastructure.MaintenanceTeam != null ? s.Infrastructure.MaintenanceTeam.Name : null,
+                    SurveyorName = s.SurveyorName,
+                    StartDate = s.StartDate,
+                    EndDate = s.EndDate,
+                    Status = s.Status,
+                }), orderBy, orderDirection)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
             .ToArrayAsync(ct)
             .ConfigureAwait(false);
+
+        return new PagedResult<BridgeSurveyListViewModel>
+        {
+            Results = results,
+            TotalResults = totalCount,
+            PageNumber = pageNumber,
+            PageSize = pageSize,
+        };
     }
 
-    public async Task<ICollection<BridgeSurvey>> GetBridgeSurveysForUser(string userId, CancellationToken ct = default)
+    private static IOrderedQueryable<BridgeSurveyListViewModel> ApplyBridgeSurveyOrdering(
+        IQueryable<BridgeSurveyListViewModel> query, string? orderBy, ListSortDirection direction)
     {
-        await using var context = await contextFactory.CreateDbContextAsync(ct);
-        return await context.BridgeSurveys
-            .Where(s => s.SurveyorId == userId)
-            .IgnoreAutoIncludes()
-            .Include(s => s.Infrastructure)
-            .ThenInclude(i => i!.Parish)
-            .ToArrayAsync(ct)
-            .ConfigureAwait(false);
+        var descending = direction == ListSortDirection.Descending;
+        IOrderedQueryable<BridgeSurveyListViewModel> Order<TKey>(Expression<Func<BridgeSurveyListViewModel, TKey>> key) =>
+            descending ? query.OrderByDescending(key) : query.OrderBy(key);
+
+        return orderBy switch
+        {
+            nameof(BridgeSurveyListViewModel.Id) => Order(s => s.Id),
+            nameof(BridgeSurveyListViewModel.ParishName) => Order(s => s.ParishName ?? string.Empty).ThenBy(s => s.Id),
+            nameof(BridgeSurveyListViewModel.MaintenanceTeamName) => Order(s => s.MaintenanceTeamName ?? string.Empty).ThenBy(s => s.Id),
+            nameof(BridgeSurveyListViewModel.SurveyorName) => Order(s => s.SurveyorName ?? string.Empty).ThenBy(s => s.Id),
+            nameof(BridgeSurveyListViewModel.StartDate) => Order(s => s.StartDate).ThenBy(s => s.Id),
+            nameof(BridgeSurveyListViewModel.EndDate) => (descending
+                ? query.OrderByDescending(s => s.EndDate.HasValue).ThenByDescending(s => s.EndDate)
+                : query.OrderBy(s => s.EndDate.HasValue).ThenBy(s => s.EndDate)).ThenBy(s => s.Id),
+            // PostgreSQL's native enum ordering differs from the C# enum ordering used by the grid.
+            nameof(BridgeSurveyListViewModel.Status) => Order(s => s.Status == SurveyStatus.Incomplete ? 0
+                : s.Status == SurveyStatus.Completed ? 1 : s.Status == SurveyStatus.Verified ? 2 : 3).ThenBy(s => s.Id),
+            _ => query.OrderBy(s => s.Id),
+        };
     }
 
     public async Task<ICollection<BridgeSurvey>> GetValidatedBridgeSurveysByInfrastructureItemId(int infrastructureItemId, CancellationToken ct = default)
