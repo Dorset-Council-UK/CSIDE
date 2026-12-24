@@ -59,7 +59,8 @@ internal class RightsOfWayInterceptor : ISaveChangesInterceptor
         return await context.MaintenanceTeams
             .AsNoTracking()
             .IgnoreAutoIncludes()
-            .Where(t => t.Geom.Contains(geom))
+            .Where(t => t.Geom.Intersects(geom))
+            .OrderByDescending(t => t.Geom.Intersection(geom).Length)
             .Select(t => t.Id)
             .FirstOrDefaultAsync(cancellationToken)
             .ConfigureAwait(false);
