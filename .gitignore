@@ -365,3 +365,6 @@ FodyWeavers.xsd
 #Generated JavaScript
 **/wwwroot/**/*.js
 **/wwwroot/**/*.js.map
+
+# Playwright generated
+/.playwright-mcp
